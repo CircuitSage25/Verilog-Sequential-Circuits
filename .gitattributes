@@ -1,0 +1,6 @@
+# Report the hardware implementation in the GitHub language breakdown.
+# Keep testbench and automation syntax highlighting in their native languages.
+*.v linguist-language=Verilog linguist-detectable=true
+tb/** linguist-detectable=false
+scripts/** linguist-detectable=false
+Makefile linguist-detectable=false
