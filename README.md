@@ -1,8 +1,20 @@
-# Sequential circuits
+# Verilog sequential circuits
 
-**CircuitSage25 · Day 1 · Project 03/50** · [ECE-Engineering-Portfolio](https://github.com/CircuitSage25/ECE-Engineering-Portfolio)
+[![RTL and gate-level regression](https://github.com/CircuitSage25/Verilog-Sequential-Circuits/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/CircuitSage25/Verilog-Sequential-Circuits/actions/workflows/verify.yml)
 
-Show how the same data behaves in a transparent latch, flip-flops, an enabled register, a reversible counter and a shift register.
+A latch, flip-flops, an enabled register, a reversible counter and a shift register share one set of input data.
+
+[**Verilog RTL**](rtl/design.v) · [SystemVerilog testbench](tb/bench.sv) · [Waveform](results/simulation.png) · [Run logs](results/summary.txt)
+
+## 274 clock cycles checked
+
+A change between rising edges updates the open latch while the flip-flops hold their values. The bench checks both behaviors.
+
+At 165 ns the counter wraps from F to 0. At 175 ns it counts down from 0 to F while the shift register loads 81 hex.
+
+![Verilog sequential circuits with the simulated signals and full run summary](results/simulation.png)
+
+The screenshot shows a selected interval of the Icarus VCD. Times are in nanoseconds, buses use hexadecimal and X marks an unknown value.
 
 ## Architecture and operating rules
 
@@ -29,7 +41,7 @@ In `storage`, the latch follows `data[0]` while `gate` is high and retains the l
 
 Nonblocking assignments preserve simultaneous state updates. The shift register gives reset priority over load, then enable, then hold.
 
-## Verification and measured results
+## How the testbench works
 
 A reference state is sampled before and after each rising edge. The bench inverts the data during the high phase to check latch transparency and clocked stability. Directed wrap sequences precede four sweeps of all 64 control patterns.
 
@@ -37,24 +49,20 @@ A reference state is sampled before and after each rising edge. The bench invert
 PASS 274 cycles | 64 controls | up wraps 4 | down wraps 4
 ```
 
-At 165 ns the counter wraps from F to 0. At 175 ns it decrements back to F while the shift register loads 81 hex. The run counted four wraps in each direction.
-
-![Simulation waveform and Icarus run log](results/simulation.png)
-
-The screenshot captures a selected interval from the Icarus VCD and the full-run console summary. The horizontal scale is simulation time. Bus values are hexadecimal. X denotes an unknown value before initialization.
-
-| Check | Evidence |
+| Check | Recorded output |
 |---|---|
-| Icarus Verilog 12.0, self-checking RTL | [Run log](results/rtl.log) |
-| Verilator 5.032, lint and independent RTL execution | [Run log](results/verilator.log) |
-| Yosys 0.52, generic synthesis and structural checks | [Cell breakdown](results/synthesis.txt) |
-| Icarus replay of the synthesized netlist | [Run log](results/netlist.log) |
+| RTL simulation | [Icarus 12.0](results/rtl.log) · [Verilator 5.032](results/verilator.log) |
+| Generic synthesis | [Yosys 0.52 cell counts](results/synthesis.txt) |
+| Netlist simulation | [Icarus replay](results/netlist.log) |
 
-As a negative control, [three deliberately faulty variants](results/faults.txt) each compiled and then triggered a testbench failure. Run `python3 scripts/faults.py` to repeat this check in temporary directories. The failures in that log are expected.
+**Fault injection** · The bench detected an inverted latch enable, a disabled right shift and a counter that stopped decrementing. The [fault log](results/faults.txt) shows the expected failures from these temporary copies. The unmodified design passed all three simulation runs.
 
-Each clean execution runs the same assertions and must produce the same summary. The [versioned summary](results/summary.txt) records all three runs. Generic cell statistics can include scope metadata. They do not measure device utilization, area, power or timing.
+## Run the tests
 
-## Reproduce on Linux
+From the repository root on Linux, use `make sim` for an Icarus trace or `make verify` for the full regression, including fault injection. Open `build/trace.vcd` or `build/netlist.vcd` in GTKWave.
+
+<details>
+<summary><strong>Install dependencies and reproduce the screenshot</strong></summary>
 
 Use Python 3.10+, GNU Make, a C++ compiler and Verilator 5 with timing support. On Ubuntu 24.04 or Debian 13, from the repository root, run
 
@@ -62,7 +70,7 @@ Use Python 3.10+, GNU Make, a C++ compiler and Verilator 5 with timing support. 
 sudo apt-get update
 sudo apt-get install -y make g++ python3 iverilog verilator yosys gtkwave
 make sim                  # Icarus and VCD
-make verify               # both simulators, synthesis, gate replay and docs
+make verify               # both simulators, synthesis, netlist, faults and docs
 gtkwave build/trace.vcd   # optional graphical inspection
 ```
 
@@ -70,11 +78,15 @@ For a fresh screenshot, install Playwright in a Python virtual environment, run 
 
 [RTL](rtl/design.v) contains the hardware. [Testbench](tb/bench.sv) holds the reference checks. [Scripts](scripts/) automate builds, documentation checks and trace rendering. Local outputs including `netlist.vcd` stay under ignored `build/`.
 
+GitHub language statistics cover the Verilog implementation. The SystemVerilog testbench and Python automation are included in the repository and excluded from the language breakdown.
+
+</details>
+
 ## Limits and next experiment
 
-One ideal clock. No setup, hold or metastability modeling. The latch is intentional for this comparison. No board test was performed.
+One ideal clock. No setup, hold or metastability modeling. The latch is intentional for this comparison. The tests use simulation only.
 
-Parameterize the storage width and add formal hold properties.
+Parameterize the storage width and add formal hold properties. Generic cell counts can include scope metadata and do not establish physical area, power or timing.
 
 ## Interview questions
 
@@ -84,4 +96,4 @@ How does a closed latch differ from a disabled register? What should happen when
 
 [Icarus documentation](https://steveicarus.github.io/iverilog/) · [Verilator guide](https://verilator.org/guide/latest/) · [Yosys documentation](https://yosyshq.readthedocs.io/projects/yosys/en/latest/) · [MIT](LICENSE)
 
-Related project · [Verilog-Arithmetic-Circuits](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits)
+[Portfolio](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [All five simulations](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DAY_1_RESULTS.md) · [Verilog-Arithmetic-Circuits](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits)
