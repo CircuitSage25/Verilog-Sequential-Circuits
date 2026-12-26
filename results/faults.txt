@@ -1,0 +1,3 @@
+DETECTED Disable right shift | FATAL: bench.sv:41: state mismatch cycle=         34 controls=010000
+DETECTED Close the latch when enabled | FATAL: bench.sv:20: latch before edge           0
+DETECTED Suppress down counting | FATAL: bench.sv:41: state mismatch cycle=         17 controls=010100
