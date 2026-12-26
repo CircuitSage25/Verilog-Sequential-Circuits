@@ -1,6 +1,6 @@
 # Verilog sequential circuits
 
-[![RTL and gate-level regression](https://github.com/CircuitSage25/Verilog-Sequential-Circuits/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/CircuitSage25/Verilog-Sequential-Circuits/actions/workflows/verify.yml)
+[![Verilog RTL](assets/verilog.svg)](rtl/design.v) [![RTL and gate-level regression](https://github.com/CircuitSage25/Verilog-Sequential-Circuits/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/CircuitSage25/Verilog-Sequential-Circuits/actions/workflows/verify.yml)
 
 A latch, flip-flops, an enabled register, a reversible counter and a shift register share one set of input data.
 

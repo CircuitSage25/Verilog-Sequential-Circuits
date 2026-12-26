@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="103" height="20" role="img" aria-label="RTL: Verilog">
+<title>RTL implementation in Verilog</title>
+<clipPath id="r"><rect width="103" height="20" rx="4"/></clipPath>
+<g clip-path="url(#r)"><rect width="103" height="20" fill="#064c76"/><rect width="37" height="20" fill="#172c44"/></g>
+<g fill="white" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11">
+<text x="18" y="14">RTL</text><text x="70" y="14" font-weight="bold">Verilog</text>
+</g></svg>
