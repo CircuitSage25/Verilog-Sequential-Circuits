@@ -1,0 +1,8 @@
+build/
+obj_dir/
+*.vvp
+*.vcd
+__pycache__/
+.DS_Store
+*.fst
+*.swp

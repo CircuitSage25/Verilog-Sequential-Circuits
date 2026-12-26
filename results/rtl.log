@@ -1,0 +1,3 @@
+VCD info: dumpfile build/trace.vcd opened for output.
+PASS 274 cycles | 64 controls | up wraps 4 | down wraps 4
+tb/bench.sv:62: $finish called at 2740000 (1ps)

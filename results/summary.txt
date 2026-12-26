@@ -1,0 +1,12 @@
+Icarus Verilog version 12.0 (stable) ()
+Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+Icarus RTL
+PASS 274 cycles | 64 controls | up wraps 4 | down wraps 4
+Verilator RTL
+PASS 274 cycles | 64 controls | up wraps 4 | down wraps 4
+Icarus after Yosys synthesis
+PASS 274 cycles | 64 controls | up wraps 4 | down wraps 4
+
+Verilator lint and Yosys check -assert passed.

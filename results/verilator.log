@@ -1,0 +1,5 @@
+PASS 274 cycles | 64 controls | up wraps 4 | down wraps 4
+- tb/bench.sv:62: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 3us; walltime 0.001 s; speed 1.963 ms/s
+- Verilator: cpu 0.001 s on 1 threads; alloced 17 MB

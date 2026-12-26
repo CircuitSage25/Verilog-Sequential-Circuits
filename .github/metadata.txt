@@ -1,0 +1,2 @@
+A transparent latch, D and T flip-flops, enabled register, reversible counter and bidirectional shift register.
+verilog iverilog yosys rtl-design sequential-logic shift-register flip-flop
