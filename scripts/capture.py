@@ -105,5 +105,5 @@ with sync_playwright() as p:
     assert page.evaluate("document.documentElement.scrollWidth") <= 1304
     page.screenshot(path=results/"simulation.png",full_page=True)
     browser.close()
-for filename in ["summary.txt","synthesis.txt","rtl.log","netlist.log","verilator.log"]:
+for filename in ["faults.txt","summary.txt","synthesis.txt","rtl.log","netlist.log","verilator.log"]:
     shutil.copyfile(build/filename, results/filename)

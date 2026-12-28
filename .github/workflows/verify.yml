@@ -4,6 +4,7 @@ permissions:
   contents: read
 jobs:
   simulation:
+    timeout-minutes: 12
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -11,16 +12,22 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y iverilog verilator yosys g++ make
       - name: Check RTL, netlist and local documentation
         run: make verify
+      - name: Check fault detections against the published cases
+        run: |
+          cut -d '|' -f 1 results/faults.txt > build/expected-faults.txt
+          cut -d '|' -f 1 build/faults.txt > build/observed-faults.txt
+          diff -u build/expected-faults.txt build/observed-faults.txt
       - name: Record test and synthesis results
         run: |
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat build/summary.txt build/synthesis.txt >> "$GITHUB_STEP_SUMMARY"
+          cat build/summary.txt build/comparison.txt build/faults.txt build/synthesis.txt >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: verification
           path: |
             build/*.txt
             build/*.log
-            build/trace.vcd
+            build/*.vcd
           retention-days: 7

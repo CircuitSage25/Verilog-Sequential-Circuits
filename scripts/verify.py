@@ -12,7 +12,8 @@ bench = Path("tb/bench.sv")
 
 
 def run(*args, log=None):
-    result = subprocess.run(args, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    result = subprocess.run(args, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            timeout=120 if args[0] in ("vvp", build / "obj/Vbench") else None)
     if log:
         (build / log).write_text(result.stdout)
     if result.returncode:
@@ -23,7 +24,7 @@ def run(*args, log=None):
 def simulate(files, label):
     run("iverilog", "-g2012", "-Wall", "-DLOCAL_TEST", "-s", "bench",
         "-o", build / label, *files, bench, log=label + "-compile.log")
-    return run("vvp", build / label, log=label + ".log")
+    return run("vvp", "-N", build / label, log=label + ".log")
 
 
 def passing(text):
@@ -33,18 +34,21 @@ def passing(text):
     return lines[0]
 
 
-for tool in ["iverilog", "vvp", "yosys", "verilator", "make", "g++"]:
+tools = ["iverilog", "vvp"]
+if "--sim" not in sys.argv:
+    tools.extend(["yosys", "verilator", "make", "g++"])
+for tool in tools:
     if not shutil.which(tool):
         sys.exit(f"Missing dependency: {tool}")
 
-versions = [run(tool, flag).splitlines()[0] for tool, flag in
-            [("iverilog", "-V"), ("verilator", "--version"), ("yosys", "-V")]]
 rtl = simulate(sources, "rtl")
 expected = passing(rtl)
 print(expected, flush=True)
 if "--sim" in sys.argv:
     sys.exit(0)
 
+versions = [run(tool, flag).splitlines()[0] for tool, flag in
+            [("iverilog", "-V"), ("verilator", "--version"), ("yosys", "-V")]]
 run("verilator", "--binary", "--timing", "--assert", "-DLOCAL_TEST",
     "--top-module", "bench", "--Mdir", build / "obj", "-j", "2",
     *sources, bench, log="compile.log")

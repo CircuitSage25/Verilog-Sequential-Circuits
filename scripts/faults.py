@@ -27,10 +27,11 @@ def check(label, good, bad):
                               text=True, timeout=20)
         if test.returncode == 0 or "FATAL: bench.sv" not in test.stdout:
             raise RuntimeError(f"{label} escaped or crashed: {test.stdout}")
-        print("DETECTED", label, "|", next(line for line in test.stdout.splitlines()
-                                           if line.startswith("FATAL:")))
+        diagnostic = next(line for line in test.stdout.splitlines() if line.startswith("FATAL:"))
+        return f"DETECTED {label} | {diagnostic}"
 
 
 Path("build").mkdir(exist_ok=True)
-for fault in FAULTS:
-    check(*fault)
+results = [check(*fault) for fault in FAULTS]
+Path("build/faults.txt").write_text("\n".join(results) + "\n")
+print(*results, sep="\n")

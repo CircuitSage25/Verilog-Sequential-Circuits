@@ -88,6 +88,10 @@ One ideal clock. No setup, hold or metastability modeling. The latch is intentio
 
 Parameterize the storage width and add formal hold properties. Generic cell counts can include scope metadata and do not establish physical area, power or timing.
 
+## RTL and netlist comparison
+
+`make verify` [compares the traces](scripts/compare.py) of all 6 monitored outputs from the first reset edge at 5 ns. It checks settled values and transition times, including X and Z bits, and reports the first difference. See `build/comparison.txt` for the interval checked. This covers the simulated inputs with zero gate delays.
+
 ## Interview questions
 
 How does a closed latch differ from a disabled register? What should happen when load and enable coincide?
