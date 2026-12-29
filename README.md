@@ -4,17 +4,38 @@
 
 A latch, flip-flops, an enabled register, a reversible counter and a shift register share one set of input data.
 
-[**Verilog RTL**](rtl/design.v) · [SystemVerilog testbench](tb/bench.sv) · [Waveform](results/simulation.png) · [Run logs](results/summary.txt)
+[**Verilog RTL**](rtl/design.v) · [SystemVerilog testbench](tb/bench.sv) · [Required](#simulation-results-required) · [Observed](#simulation-results-observed) · [Run logs](results/summary.txt)
 
 ## 274 clock cycles checked
 
 A change between rising edges updates the open latch while the flip-flops hold their values. The bench checks both behaviors.
 
-At 165 ns the counter wraps from F to 0. At 175 ns it counts down from 0 to F while the shift register loads 81 hex.
+## Simulation Results (Required)
 
-![Verilog sequential circuits with the simulated signals and full run summary](results/simulation.png)
+The annotated reference below pairs the test requirements with the original simulation output.
 
-The screenshot shows a selected interval of the Icarus VCD. Times are in nanoseconds, buses use hexadecimal and X marks an unknown value.
+A downward count from zero must wrap to `0xF`. A parallel load must take priority over the serial shift.
+
+![Annotated reference for Storage and counter rollover](results/simulation.png)
+
+## Simulation Results (Observed)
+
+Native GTKWave 3.3.121 capture from the Icarus Verilog simulation. Marker times are in nanoseconds and bus values are hexadecimal.
+
+**176 ns** · After the 175 ns edge, `count=F` and `shift=81` with `load=1`.
+
+![GTKWave capture of Storage and counter rollover](results/gtkwave.png)
+
+<details>
+<summary>Reopen this waveform in GTKWave</summary>
+
+After installing the project dependencies and GTKWave, run `make verify` from the repository root. Open the generated trace with the saved signal layout and marker.
+
+```sh
+gtkwave -6 -r results/gtkwave.rc build/trace.vcd results/gtkwave.gtkw
+```
+
+</details>
 
 ## Architecture and operating rules
 
@@ -62,7 +83,7 @@ PASS 274 cycles | 64 controls | up wraps 4 | down wraps 4
 From the repository root on Linux, use `make sim` for an Icarus trace or `make verify` for the full regression, including fault injection. Open `build/trace.vcd` or `build/netlist.vcd` in GTKWave.
 
 <details>
-<summary><strong>Install dependencies and reproduce the screenshot</strong></summary>
+<summary><strong>Install dependencies and reproduce the annotated reference</strong></summary>
 
 Use Python 3.10+, GNU Make, a C++ compiler and Verilator 5 with timing support. On Ubuntu 24.04 or Debian 13, from the repository root, run
 
@@ -71,10 +92,10 @@ sudo apt-get update
 sudo apt-get install -y make g++ python3 iverilog verilator yosys gtkwave
 make sim                  # Icarus and VCD
 make verify               # both simulators, synthesis, netlist, faults and docs
-gtkwave build/trace.vcd   # optional graphical inspection
+gtkwave -6 -r results/gtkwave.rc build/trace.vcd results/gtkwave.gtkw
 ```
 
-For a fresh screenshot, install Playwright in a Python virtual environment, run `python -m playwright install chromium` and use `make capture`. The script uses system Chromium if available. It refreshes the files under `results/`.
+For a fresh annotated reference, install Playwright in a Python virtual environment, run `python -m playwright install chromium` and use `make capture`. The script uses system Chromium if available. It leaves the GTKWave capture unchanged.
 
 [RTL](rtl/design.v) contains the hardware. [Testbench](tb/bench.sv) holds the reference checks. [Scripts](scripts/) automate builds, documentation checks and trace rendering. Local outputs including `netlist.vcd` stay under ignored `build/`.
 

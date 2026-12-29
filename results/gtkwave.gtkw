@@ -1,0 +1,35 @@
+[size] 1490 509
+[pos] 20 20
+*-14.45531233 176000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[timestart] 100000
+[sst_width] 1
+[signals_width] 316
+[sst_expanded] 0
+@200
+-Stimulus
+@28
+bench.clk
+@28
+bench.en
+@28
+bench.up
+@28
+bench.gate
+@22
+bench.data[7:0]
+@28
+bench.load
+@200
+-Storage and counters
+@28
+bench.latched
+@28
+bench.dff
+@22
+bench.held[7:0]
+@28
+bench.tff
+@22
+bench.count[3:0]
+@22
+bench.shift[7:0]

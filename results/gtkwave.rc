@@ -1,0 +1,25 @@
+disable_splash 1
+use_toolbutton_interface 1
+show_base_symbols 0
+enable_horiz_grid 1
+enable_vert_grid 1
+fontname_signals Monospace 13
+fontname_waves Monospace 12
+fontname_logfile Monospace 12
+use_nonprop_fonts 1
+do_initial_zoom_fit 0
+zoom_pow10_snap 1
+color_back 101720
+color_grid 293642
+color_high 67ebac
+color_low 67ebac
+color_trans 67ebac
+color_vbox 67ebac
+color_vtrans 67ebac
+color_value f1fafc
+color_mark ffc762
+hier_max_level 1
+color_brkred 81cdff
+color_1 67ebac
+color_0 67ebac
+color_umark ffc762
